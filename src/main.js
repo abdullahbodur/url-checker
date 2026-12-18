@@ -16,7 +16,10 @@ const messages = {
 function render(state) {
   const invalid = state === 'invalid'
   input.setAttribute('aria-invalid', String(invalid))
+  input.classList.toggle('is-invalid', invalid)
 
+  result.classList.toggle('text-danger', invalid || state === 'error')
+  result.classList.toggle('text-success', state === 'file' || state === 'folder')
   result.dataset.state = state
   result.textContent = messages[state]
 }
@@ -28,5 +31,13 @@ function checkInput() {
 }
 
 input.addEventListener('input', checkInput)
+
+for (const button of document.querySelectorAll('.examples button')) {
+  button.addEventListener('click', () => {
+    input.value = button.value
+    input.focus()
+    checkInput()
+  })
+}
 
 checkInput()

@@ -17,6 +17,12 @@
         <input class="form-control" id="url" type="url" placeholder="https://example.org/docs"
                spellcheck="false" autocomplete="off" autocapitalize="none" aria-describedby="result">
         <output class="form-text d-block" for="url" id="result" aria-live="polite"></output>
+        <div class="examples mt-4 d-flex flex-wrap gap-3 small">
+          <span>Examples</span>
+          <button class="btn btn-link btn-sm p-0" value="https://example.org/docs/guide.pdf">File</button>
+          <button class="btn btn-link btn-sm p-0" value="https://example.org/docs">Folder</button>
+          <button class="btn btn-link btn-sm p-0" value="https://example.org/missing">Missing path</button>
+        </div>
       </div>
     </div>
   </main>
