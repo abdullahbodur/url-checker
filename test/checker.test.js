@@ -20,6 +20,24 @@ function setup(t, respond = () => file) {
   return { paths, states, update }
 }
 
+test('checks immediately, then sends only the latest URL every 500 ms', t => {
+  const { paths, update } = setup(t)
+  update(base)
+  assert.deepEqual(paths, ['/'])
+
+  update(base + 'd')
+  t.mock.timers.tick(499)
+  update(base + 'do')
+  assert.deepEqual(paths, ['/'])
+  t.mock.timers.tick(1)
+  assert.deepEqual(paths, ['/', '/do'])
+
+  update(base + 'doc')
+  update(base + 'docs')
+  t.mock.timers.tick(500)
+  assert.deepEqual(paths, ['/', '/do', '/docs'])
+})
+
 test('empty and invalid input never start a lookup', t => {
   const { paths, states, update } = setup(t)
   update('')
