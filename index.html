@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>URL checker</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.min.css">
+</head>
+<body>
+  <main class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-9 col-lg-7 col-xl-6">
+        <h1 class="h3 mb-4">URL checker</h1>
+        <label class="form-label" for="url">URL</label>
+        <input class="form-control" id="url" type="url" placeholder="https://example.org/docs"
+               spellcheck="false" autocomplete="off" autocapitalize="none" aria-describedby="result">
+        <output class="form-text d-block" for="url" id="result" aria-live="polite"></output>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
