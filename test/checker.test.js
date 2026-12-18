@@ -38,6 +38,19 @@ test('checks immediately, then sends only the latest URL every 500 ms', t => {
   assert.deepEqual(paths, ['/', '/do', '/docs'])
 })
 
+for (const [input, expected] of [['https:', 'invalid'], ['', 'idle']]) {
+  test(`${expected} input clears the queue and ignores the running lookup`, async t => {
+    const { paths, states, update } = setup(t)
+    update(base)
+    update(base + 'docs')
+    update(input)
+    t.mock.timers.tick(500)
+    await setImmediate()
+    assert.deepEqual(paths, ['/'])
+    assert.equal(states.at(-1), expected)
+  })
+}
+
 test('empty and invalid input never start a lookup', t => {
   const { paths, states, update } = setup(t)
   update('')
@@ -45,6 +58,29 @@ test('empty and invalid input never start a lookup', t => {
   t.mock.timers.tick(500)
   assert.deepEqual(paths, [])
   assert.deepEqual(states, ['idle', 'invalid'])
+})
+
+test('a response is stale as soon as the user edits the address', async t => {
+  const { states, update } = setup(t)
+  update(base)
+  update(base + 'docs')
+  await setImmediate()
+  assert.deepEqual(states, ['checking', 'checking'])
+})
+
+test('an older response cannot overwrite a newer result', async t => {
+  const first = Promise.withResolvers()
+  const { states, update } = setup(t, url => {
+    if (url.pathname === '/LICENSE') return first.promise
+    return folder
+  })
+  update(base + 'LICENSE')
+  update(base)
+  t.mock.timers.tick(500)
+  await setImmediate()
+  first.resolve(file)
+  await first.promise
+  assert.deepEqual(states, ['checking', 'checking', 'folder'])
 })
 
 test('a failed lookup shows an error and the next lookup can succeed', async t => {
